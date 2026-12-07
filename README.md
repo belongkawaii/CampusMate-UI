@@ -1,56 +1,96 @@
-# Welcome to your Expo app 👋
+# Đồ án cuối kỳ — CuoiKy
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Ứng dụng di động dùng React Native, Expo SDK 58, TypeScript và Expo Router. Hai màn hình Home/Explore của template được giữ lại để bạn bắt đầu phát triển đồ án.
 
-## Get started
+## Chạy dự án
 
-1. Install dependencies
+Mở Terminal trong thư mục `CuoiKy`. Khi tải dự án sang máy mới, cài thư viện trước:
 
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```powershell
+npm install
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Chạy trên máy ảo Android:
 
-### Other setup steps
+1. Mở Android Studio → Device Manager → khởi động máy ảo và đợi vào màn hình chính.
+2. Chạy:
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+   ```powershell
+   npm run android
+   ```
 
-## Learn more
+Để chạy trên điện thoại bằng Expo Go, dùng `npm start` rồi quét mã QR. Máy tính và điện thoại nên kết nối cùng Wi-Fi.
 
-To learn more about developing your project with Expo, look at the following resources:
+| Lệnh | Công dụng |
+| --- | --- |
+| `npm start` | Mở Expo dev server |
+| `npm run android` | Mở ứng dụng trên máy ảo hoặc thiết bị Android đã kết nối |
+| `npm run web` | Chạy bản web |
+| `npm run typecheck` | Kiểm tra lỗi TypeScript |
+| `npm run lint` | Kiểm tra quy tắc code |
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Cấu trúc thư mục
 
-## Join the community
+```text
+CuoiKy/
+├── assets/                       # Ảnh, icon và tài nguyên tĩnh
+├── src/
+│   ├── app/                      # Route của Expo Router
+│   │   ├── _layout.tsx           # Bố cục điều hướng và theme
+│   │   ├── index.tsx             # Route / → HomeScreen
+│   │   └── explore.tsx           # Route /explore → ExploreScreen
+│   ├── screens/                  # Giao diện và logic theo màn hình
+│   │   ├── home/home-screen.tsx
+│   │   └── explore/explore-screen.tsx
+│   ├── navigation/               # Cấu hình thanh tab theo nền tảng
+│   │   ├── app-tabs.tsx           # Android/iOS
+│   │   └── app-tabs.web.tsx       # Web
+│   ├── components/               # Component dùng lại
+│   │   └── ui/                   # Thành phần giao diện nhỏ
+│   ├── constants/                # Màu sắc, khoảng cách, cấu hình chung
+│   ├── hooks/                    # Hook React dùng lại
+│   ├── data/                     # Dữ liệu mẫu của đồ án
+│   ├── services/                 # Hàm gọi API khi cần
+│   ├── types/                    # Kiểu dữ liệu TypeScript
+│   ├── utils/                    # Hàm tiện ích
+│   └── global.css                # Kiểu dùng cho nền tảng web
+├── app.json                      # Tên, icon và cấu hình ứng dụng
+├── package.json                  # Thư viện và lệnh chạy
+└── tsconfig.json                 # Cấu hình TypeScript và alias
+```
 
-Join our community of developers creating universal apps.
+Các thư mục `data`, `services`, `types`, `utils` đã được chuẩn bị để thêm code khi có chức năng cụ thể.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Bắt đầu sửa giao diện
+
+- Trang chủ: sửa `src/screens/home/home-screen.tsx`.
+- Trang Explore: sửa `src/screens/explore/explore-screen.tsx`.
+- Thanh tab: sửa `src/navigation/app-tabs.tsx`; bản web dùng `app-tabs.web.tsx`.
+- Màu sắc và khoảng cách: sửa `src/constants/theme.ts`.
+
+Giữ file trong `src/app` gọn: chỉ khai báo route, layout hoặc nối route với màn hình. Component, dữ liệu và hàm tiện ích đặt trong các thư mục tương ứng bên ngoài `app`.
+
+## Thêm một màn hình
+
+Ví dụ cách nối route với màn hình đăng nhập:
+
+1. Tạo `src/screens/auth/login-screen.tsx`, xuất mặc định component `LoginScreen`.
+2. Tạo `src/app/login.tsx` với nội dung:
+
+   ```tsx
+   export { default } from '@/screens/auth/login-screen';
+   ```
+
+3. Cập nhật layout và cấu hình điều hướng cho luồng mới. Nếu đăng nhập nằm ngoài thanh tab, tổ chức nhóm route `(tabs)` và root layout trước khi sử dụng; cấu hình tab hiện tại nằm trong `src/navigation`.
+
+Alias đã có sẵn:
+
+```tsx
+import { ThemedText } from '@/components/themed-text';
+// @/* trỏ đến src/*
+
+const logo = require('@/assets/images/icon.png');
+// @/assets/* trỏ đến assets/* ở thư mục gốc
+```
+
+Trước khi hoàn thành một thay đổi, chạy `npm run typecheck` và `npm run lint`.
